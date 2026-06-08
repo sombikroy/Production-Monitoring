@@ -1,0 +1,385 @@
+<mvc:View
+    controllerName="sb.custom.plugins.productionmonitoring.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <!-- ═══ FILTER BAR ═══ -->
+    <Toolbar class="pmFilterBar">
+        <Label text="{i18n>labelFrom}" class="pmFilterLabel"/>
+        <DatePicker
+            value="{monitor>/fromDate}"
+            displayFormat="MMM d, yyyy"
+            valueFormat="yyyy-MM-dd"
+            width="130px"
+            class="pmDatePicker"/>
+        <Label text="{i18n>labelTo}" class="pmFilterLabel"/>
+        <DatePicker
+            value="{monitor>/toDate}"
+            displayFormat="MMM d, yyyy"
+            valueFormat="yyyy-MM-dd"
+            width="130px"
+            class="pmDatePicker"/>
+        <Label text="{i18n>labelWorkCenter}" class="pmFilterLabel"/>
+        <Input value="{monitor>/filterWC}" placeholder="{i18n>placeholderAll}" width="110px"/>
+        <Label text="{i18n>labelResource}" class="pmFilterLabel"/>
+        <Input value="{monitor>/filterResource}" placeholder="{i18n>placeholderAll}" width="110px"/>
+        <Label text="{i18n>labelMaterial}" class="pmFilterLabel"/>
+        <Input
+            id="materialFilter"
+            value="{monitor>/filterMaterial}"
+            placeholder="{i18n>placeholderAll}"
+            width="160px"
+            showValueHelp="true"
+            valueHelpRequest="onMaterialValueHelp"/>
+        <ToolbarSpacer/>
+        <Button text="{i18n>btnRestore}" press="onRestore" type="Transparent"/>
+        <Button text="{i18n>btnGo}"      press="onGo"      type="Emphasized"/>
+        <Button icon="sap-icon://refresh" press="onRefresh" tooltip="{i18n>btnRefresh}" type="Transparent"/>
+    </Toolbar>
+
+    <!-- ═══ 3-COLUMN WORKSPACE ═══ -->
+    <HBox class="pmWorkspace">
+
+        <!-- ─── COLUMN 1 — AGGREGATED ─── -->
+        <VBox class="pmCol pmCol1">
+            <Toolbar class="pmColHeader" design="Transparent">
+                <Title text="{i18n>col1Title}" level="H5" class="pmColTitle"/>
+                <ToolbarSpacer/>
+                <Text text="{monitor>/kpis/total}" class="pmColCount"/>
+            </Toolbar>
+
+            <ScrollContainer height="100%" vertical="true" horizontal="false" class="pmColScroll">
+
+                <!-- KPI tiles 2×2 + 1 wide -->
+                <FlexBox wrap="Wrap" class="pmKpiGrid" alignItems="Start">
+
+                    <GenericTile
+                        header="{i18n>kpiTotal}"
+                        press="onKpiPress"
+                        class="pmKpiTile pmKpiAll"
+                        frameType="OneByOne">
+                        <customData>
+                            <core:CustomData key="status" value="All"/>
+                        </customData>
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{monitor>/kpis/total}"
+                                        withMargin="false"
+                                        scale=""
+                                        indicator="None"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="{i18n>kpiActive}"
+                        press="onKpiPress"
+                        class="pmKpiTile pmKpiActive"
+                        frameType="OneByOne">
+                        <customData>
+                            <core:CustomData key="status" value="ACTIVE"/>
+                        </customData>
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{monitor>/kpis/active}"
+                                        withMargin="false"
+                                        valueColor="Critical"
+                                        indicator="None"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="{i18n>kpiInQueue}"
+                        press="onKpiPress"
+                        class="pmKpiTile pmKpiQueue"
+                        frameType="OneByOne">
+                        <customData>
+                            <core:CustomData key="status" value="IN_QUEUE"/>
+                        </customData>
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{monitor>/kpis/inQueue}"
+                                        withMargin="false"
+                                        indicator="None"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="{i18n>kpiDone}"
+                        press="onKpiPress"
+                        class="pmKpiTile pmKpiDone"
+                        frameType="OneByOne">
+                        <customData>
+                            <core:CustomData key="status" value="DONE"/>
+                        </customData>
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{monitor>/kpis/done}"
+                                        withMargin="false"
+                                        valueColor="Good"
+                                        indicator="None"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        header="{i18n>kpiDelayed}"
+                        press="onKpiPress"
+                        class="pmKpiTile pmKpiDelayed pmKpiWide"
+                        frameType="TwoByOne">
+                        <customData>
+                            <core:CustomData key="status" value="DELAYED"/>
+                        </customData>
+                        <tileContent>
+                            <TileContent>
+                                <content>
+                                    <NumericContent
+                                        value="{monitor>/kpis/delayed}"
+                                        withMargin="false"
+                                        valueColor="Error"
+                                        indicator="None"/>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+
+                </FlexBox>
+
+                <!-- Work-center breakdown -->
+                <Title text="{i18n>sectionByWC}" level="H6" class="pmSectionLabel"/>
+                <List
+                    id="wcList"
+                    items="{monitor>/workCenters}"
+                    mode="None"
+                    showSeparators="None"
+                    noDataText="{i18n>noData}">
+                    <CustomListItem press="onWCPress" type="Active" class="pmWCItem">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween" class="pmWCRow">
+                            <HBox alignItems="Center">
+                                <core:Icon
+                                    src="sap-icon://factory"
+                                    class="pmWCIcon"
+                                    color="{parts:['monitor>name'], formatter:'.formatter.wcColor'}"/>
+                                <Text text="{monitor>name}" class="pmWCName"/>
+                            </HBox>
+                            <ObjectNumber
+                                number="{monitor>count}"
+                                emphasized="false"
+                                class="pmWCCount"/>
+                        </HBox>
+                    </CustomListItem>
+                </List>
+
+            </ScrollContainer>
+        </VBox>
+
+        <!-- ─── COLUMN 2 — SEGREGATED ─── -->
+        <VBox class="pmCol pmCol2">
+            <Toolbar class="pmColHeader" design="Transparent">
+                <Title text="{monitor>/col2Title}" level="H5" class="pmColTitle"/>
+                <ToolbarSpacer/>
+                <Text text="{= ${monitor>/filteredOrders/length} + ''}" class="pmColCount"/>
+            </Toolbar>
+
+            <SearchField
+                placeholder="{i18n>searchPlaceholder}"
+                liveChange="onSearchChange"
+                class="pmSearchField"
+                search="onSearchChange"/>
+
+            <ScrollContainer
+                vertical="true"
+                horizontal="false"
+                class="pmCol2Scroll">
+                <layoutData>
+                    <FlexItemData growFactor="1" shrinkFactor="1" baseSize="0px" minHeight="0px"/>
+                </layoutData>
+                <List
+                    id="orderList"
+                    items="{monitor>/filteredOrders}"
+                    mode="None"
+                    showSeparators="None"
+                    noDataText="{i18n>noOpsFound}"
+                    growing="true"
+                    growingThreshold="30"
+                    busyIndicatorDelay="0"
+                    busy="{monitor>/isLoading}"
+                    class="pmOpList">
+                    <CustomListItem
+                        press="onOrderPress"
+                        type="Active"
+                        class="{parts:['monitor>order','monitor>/selectedKey'],
+                               formatter:'.formatter.orderCardClass'}">
+                        <VBox class="pmOpCard">
+                            <HBox justifyContent="SpaceBetween" alignItems="Start" class="pmOpTop">
+                                <VBox>
+                                    <Text text="{monitor>order}" class="pmOpId"/>
+                                    <Text text="{monitor>description}" class="pmOpDesc"/>
+                                    <Text text="{monitor>material}" class="pmOpMaterial"/>
+                                </VBox>
+                                <ObjectStatus
+                                    text="{parts:['monitor>status'], formatter:'.formatter.statusText'}"
+                                    state="{parts:['monitor>status'], formatter:'.formatter.statusState'}"
+                                    class="pmOpStatus"/>
+                            </HBox>
+                            <HBox wrap="Wrap" class="pmOpMeta">
+                                <Text text="Ops: " class="pmMetaKey"/>
+                                <Text text="{monitor>opDone}/{monitor>opCount}" class="pmMetaVal"/>
+                                <Text text="  Start: " class="pmMetaKey"/>
+                                <Text text="{parts:['monitor>scheduledStartDate'], formatter:'.formatter.shortDate'}" class="pmMetaVal"/>
+                                <Text text="  End: " class="pmMetaKey"/>
+                                <Text text="{parts:['monitor>scheduledEndDate'], formatter:'.formatter.shortDate'}" class="pmMetaVal"/>
+                            </HBox>
+                            <HBox alignItems="Center" class="pmProgressRow">
+                                <ProgressIndicator
+                                    percentValue="{monitor>completionPct}"
+                                    state="{parts:['monitor>status'], formatter:'.formatter.progressState'}"
+                                    height="5px"
+                                    class="pmProgressBar"/>
+                                <Text text="{monitor>completionPct}%" class="pmPctText"/>
+                            </HBox>
+                        </VBox>
+                    </CustomListItem>
+                </List>
+            </ScrollContainer>
+        </VBox>
+
+        <!-- ─── COLUMN 3 — DETAIL ─── -->
+        <VBox class="pmCol pmCol3">
+            <Toolbar class="pmColHeader" design="Transparent">
+                <Title text="{i18n>col3Title}" level="H5" class="pmColTitle"/>
+            </Toolbar>
+
+            <!-- Placeholder when nothing selected -->
+            <FlexBox
+                visible="{= !${monitor>/hasDetail} }"
+                height="100%"
+                direction="Column"
+                justifyContent="Center"
+                alignItems="Center"
+                class="pmDetailPlaceholder">
+                <core:Icon src="sap-icon://detail-view" size="3rem" color="#8696a6"/>
+                <Text text="{i18n>selectOpPrompt}" class="pmPlaceholderText"/>
+            </FlexBox>
+
+            <!-- Detail content -->
+            <ScrollContainer
+                visible="{monitor>/hasDetail}"
+                height="100%"
+                vertical="true"
+                horizontal="false">
+                <VBox class="pmDetailBody">
+
+                    <!-- Hero band -->
+                    <VBox class="pmDetailHero">
+                        <HBox justifyContent="SpaceBetween" alignItems="Start">
+                            <VBox class="pmHeroLeft">
+                                <Title text="Order {monitor>/selectedOrder/order}"
+                                       level="H4" class="pmHeroTitle"/>
+                                <Text text="{monitor>/selectedOrder/description}" class="pmHeroDesc"/>
+                                <ObjectStatus
+                                    text="{parts:['monitor>/selectedOrder/status'],
+                                           formatter:'.formatter.statusText'}"
+                                    state="{parts:['monitor>/selectedOrder/status'],
+                                            formatter:'.formatter.statusState'}"
+                                    inverted="true"
+                                    class="sapUiTinyMarginTop"/>
+                            </VBox>
+                            <VBox alignItems="End" class="pmHeroRight">
+                                <ObjectNumber
+                                    number="{monitor>/selectedOrder/completionPct}"
+                                    unit="%"
+                                    emphasized="true"
+                                    class="pmHeroPct"/>
+                                <Text text="{monitor>/selectedOrder/sfcCompleted}/{monitor>/selectedOrder/quantity} SFCs · {monitor>/selectedOrder/opDone}/{monitor>/selectedOrder/opCount} Ops"
+                                      class="pmHeroSfcLbl"/>
+                            </VBox>
+                        </HBox>
+                        <ProgressIndicator
+                            percentValue="{monitor>/selectedOrder/completionPct}"
+                            state="{parts:['monitor>/selectedOrder/status'],
+                                   formatter:'.formatter.progressState'}"
+                            height="8px"
+                            class="pmHeroProgress sapUiSmallMarginTop"/>
+                    </VBox>
+
+                    <!-- Info strip: date range | op count | SFC count -->
+                    <HBox class="pmInfoStrip" wrap="Wrap">
+                        <HBox class="pmInfoChip" alignItems="Center">
+                            <core:Icon src="sap-icon://date-time" class="pmInfoIcon"/>
+                            <VBox class="pmInfoBody">
+                                <Text text="Scheduled Start" class="pmInfoKey"/>
+                                <Text text="{parts:['monitor>/selectedOrder/scheduledStartDate'], formatter:'.formatter.shortDate'}" class="pmInfoVal"/>
+                            </VBox>
+                        </HBox>
+                        <HBox class="pmInfoChip" alignItems="Center">
+                            <core:Icon src="sap-icon://date-time" class="pmInfoIcon"/>
+                            <VBox class="pmInfoBody">
+                                <Text text="Scheduled End" class="pmInfoKey"/>
+                                <Text text="{parts:['monitor>/selectedOrder/scheduledEndDate'], formatter:'.formatter.shortDate'}" class="pmInfoVal"/>
+                            </VBox>
+                        </HBox>
+                        <HBox class="pmInfoChip" alignItems="Center">
+                            <core:Icon src="sap-icon://list" class="pmInfoIcon"/>
+                            <VBox class="pmInfoBody">
+                                <Text text="Operations" class="pmInfoKey"/>
+                                <Text text="{monitor>/selectedOrder/opDone}/{monitor>/selectedOrder/opCount} done" class="pmInfoVal"/>
+                            </VBox>
+                        </HBox>
+                        <HBox class="pmInfoChip" alignItems="Center">
+                            <core:Icon src="sap-icon://workflow-tasks" class="pmInfoIcon"/>
+                            <VBox class="pmInfoBody">
+                                <Text text="SFCs" class="pmInfoKey"/>
+                                <Text text="{monitor>/selectedOrder/sfcCompleted}/{monitor>/selectedOrder/quantity} done" class="pmInfoVal"/>
+                            </VBox>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Chart toggle + charts -->
+                    <Toolbar class="pmChartHeader" design="Transparent">
+                        <Title text="Analysis" level="H6" class="pmDetailSectionTitle"/>
+                        <ToolbarSpacer/>
+                        <SegmentedButton selectedKey="{monitor>/selectedOrder/activeView}">
+                            <items>
+                                <SegmentedButtonItem key="timeline"    text="SFC Timeline"/>
+                                <SegmentedButtonItem key="bottleneck"  text="Bottleneck"/>
+                            </items>
+                        </SegmentedButton>
+                    </Toolbar>
+                    <core:HTML
+                        id="timelineChart"
+                        content="{monitor>/selectedOrder/timelineHtml}"
+                        sanitizeContent="false"
+                        class="pmTimelineChart"
+                        visible="{= ${monitor>/selectedOrder/activeView} === 'timeline' }"/>
+                    <core:HTML
+                        id="bottleneckChart"
+                        content="{monitor>/selectedOrder/bottleneckHtml}"
+                        sanitizeContent="false"
+                        class="pmTimelineChart"
+                        visible="{= ${monitor>/selectedOrder/activeView} === 'bottleneck' }"/>
+
+                </VBox>
+            </ScrollContainer>
+        </VBox>
+
+    </HBox>
+
+</mvc:View>

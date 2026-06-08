@@ -1,0 +1,15 @@
+{
+    "components": [
+        {
+            "id": "productionmonitoring",
+            "type": "VIEW_PLUGIN",
+            "allowMultipleInstances": false,
+            "name": "sb.custom.plugins.productionmonitoring",
+            "propertyEditor": "sb.custom.plugins.productionmonitoring.builder.PropertyEditor",
+            "i18n": "sb.custom.plugins.productionmonitoring.i18n.i18n",
+            "productionProcessEnabled": false,
+            "productionProcessTitle": "productionmonitoring",
+            "supportedPodTypes": ["OPERATION", "WORK_CENTER", "ORDER", "OTHER", "MONITOR"]
+        }
+    ]
+}

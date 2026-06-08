@@ -1,0 +1,482 @@
+/* ═══════════════════════════════════════════════════════════
+   Production Monitoring Plugin v1.1 — Custom Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Plugin Root & Workspace ───────────────────────────────────────────────── */
+/* pmPluginRoot is added to the XMLView element via controller.addStyleClass()   */
+.pmPluginRoot {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #f5f6f7;
+    overflow: hidden;
+}
+
+.pmFilterBar {
+    flex-shrink: 0;
+    height: 52px;
+    min-height: 52px;
+    padding: 0 8px;
+    background: #fff;
+    border-bottom: 1px solid #d9dbdd;
+}
+.pmFilterLabel { font-size: 12px; color: #6a6d70; margin: 0 4px; }
+.pmDatePicker { min-width: 0; }
+
+.pmWorkspace {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ─── Column Base ──────────────────────────────────────────────────────────── */
+.pmCol {
+    border-right: 1px solid #d9dbdd;
+    background: #fff;
+    overflow: hidden;
+    height: 100%;
+}
+
+.pmColHeader {
+    height: 44px !important;
+    min-height: 44px;
+    border-bottom: 1px solid #d9dbdd;
+    padding: 0 12px;
+    background: #fff !important;
+}
+.pmColTitle { font-size: 13px !important; font-weight: 700 !important; color: #1d2d3e !important; }
+.pmColCount {
+    font-size: 12px;
+    color: #6a6d70;
+    background: #f5f6f7;
+    border: 1px solid #d9dbdd;
+    border-radius: 10px;
+    padding: 1px 8px;
+}
+
+.pmColScroll { padding: 10px; }
+
+/* ─── Column 1: Aggregated ──────────────────────────────────────────────────── */
+.pmCol1 { width: 280px; min-width: 280px; }
+
+/* KPI Grid */
+.pmKpiGrid { padding: 0 0 8px 0; gap: 8px; }
+
+.pmKpiTile {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+}
+.pmKpiWide {
+    width: 248px !important;
+}
+/* Compact the header so the NumericContent value is visible */
+.pmKpiTile .sapMGTHdrContent,
+.pmKpiTile .sapMGTHdrContent.OneByOne { height: 2.5rem !important; min-height: 2.5rem !important; }
+.pmKpiTile .sapMGTContent             { height: auto !important; }
+.pmKpiTile .sapMNCInner.WithoutMargin { padding: 0 8px !important; }
+
+.pmKpiAll     .sapMGTHdrTxt { color: #1d2d3e !important; }
+.pmKpiActive  .sapMGTHdrTxt { color: #e9730c !important; }
+.pmKpiQueue   .sapMGTHdrTxt { color: #5b738b !important; }
+.pmKpiDone    .sapMGTHdrTxt { color: #107e3e !important; }
+.pmKpiDelayed .sapMGTHdrTxt { color: #bb0000 !important; }
+
+/* Section label */
+.pmSectionLabel {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #6a6d70 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 8px 0 4px 0 !important;
+}
+
+/* Work Center list */
+.pmWCItem { padding: 0 !important; }
+.pmWCRow {
+    padding: 8px 6px;
+    border-radius: 4px;
+    width: 100%;
+    gap: 8px;
+}
+.pmWCRow:hover { background: #e8f0fe; }
+.sapMLIBSelected .pmWCRow { background: #e8f0fe; }
+.pmWCIcon { font-size: 16px; }
+.pmWCName { font-size: 13px; flex: 1; }
+.pmWCCount .sapMObjectNumberText { font-size: 12px !important; color: #0070f2 !important; font-weight: 700 !important; }
+
+/* ─── Column 2: Segregated ──────────────────────────────────────────────────── */
+.pmCol2 { width: 400px; min-width: 360px; }
+
+.pmSearchField {
+    width: 100%;
+    border-bottom: 1px solid #d9dbdd;
+    border-radius: 0 !important;
+    flex-shrink: 0;          /* stays pinned — never squashed by the list below */
+}
+.pmSearchField .sapMSFB { border-radius: 0; }
+
+/* Outer: FlexItemData in the view gives the sapMFlexItem wrapper flex:1 min-height:0,
+   so it has a definite bounded height. height:100% resolves against that wrapper height. */
+.pmCol2Scroll.sapMScrollCont {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+/* Inner pane: grow to fill the outer div, then scroll when the list overflows. */
+.pmCol2Scroll .sapMScrollContScroll {
+    flex: 1 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+.pmOpList { overflow-y: visible; }
+.pmOpList .sapMLIBContent { padding: 0 !important; }
+
+.pmOpCard {
+    border: 1px solid #d9dbdd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 6px 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: #fff;
+}
+.pmOpCard:hover { border-color: #0070f2; }
+.pmOpCardSelected {
+    border-color: #0070f2 !important;
+    box-shadow: 0 0 0 2px rgba(0,112,242,.18) !important;
+}
+
+.pmOpTop { margin-bottom: 5px; }
+.pmOpId  { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.pmOpDesc { font-size: 11px; color: #6a6d70; }
+.pmOpMaterial { font-size: 11px; color: #0070f2; font-weight: 600; margin-top: 1px; }
+.pmOpStatus { flex-shrink: 0; }
+
+.pmOpMeta { gap: 2px 0; margin-top: 5px; }
+.pmMetaKey { font-size: 11px; color: #6a6d70; white-space: nowrap; }
+.pmMetaVal { font-size: 11px; font-weight: 600; white-space: nowrap; margin-right: 6px; }
+
+.pmProgressRow { margin-top: 7px; gap: 8px; }
+.pmProgressBar { flex: 1; }
+.pmPctText { font-size: 11px; color: #6a6d70; white-space: nowrap; min-width: 30px; text-align: right; }
+
+/* ─── Column 3: Detail ──────────────────────────────────────────────────────── */
+.pmCol3 { flex: 1; min-width: 300px; }
+
+.pmDetailPlaceholder { height: 100%; gap: 12px; }
+.pmDetailPlaceholder .sapUiIcon { opacity: 0.4; }
+.pmPlaceholderText { font-size: 13px; color: #8696a6; margin-top: 4px; }
+
+.pmDetailBody { padding: 14px 16px; }
+
+/* Hero band */
+.pmDetailHero {
+    background: linear-gradient(135deg, #1d2d3e 0%, #354a5e 100%);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    color: #fff;
+}
+.pmHeroTitle { color: #fff !important; font-size: 16px !important; }
+.pmHeroDesc  { font-size: 13px; color: rgba(255,255,255,.85) !important; margin-top: 3px; }
+.pmHeroPct .sapMObjectNumberText { font-size: 22px !important; color: #fff !important; font-weight: 700 !important; }
+.pmHeroPct .sapMObjectNumberUnit { color: rgba(255,255,255,.7) !important; }
+.pmHeroSfcLbl { font-size: 11px; color: rgba(255,255,255,.65); margin-top: 2px; }
+.pmHeroProgress .sapMPI { border-radius: 4px; background: rgba(255,255,255,.2) !important; }
+.pmHeroProgress .sapMPIValueBar { background: rgba(255,255,255,.85) !important; }
+
+/* Detail sections */
+.pmDetailSectionTitle {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #6a6d70 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 14px 0 8px 0 !important;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #d9dbdd;
+}
+
+.pmFieldGrid { margin-bottom: 4px; }
+.pmFieldGrid .sapUiLayoutGridSpanL6 { padding: 4px 8px 4px 0 !important; }
+.pmFieldItem .sapMLbl { font-size: 11px !important; color: #6a6d70 !important; margin-bottom: 2px; }
+.pmFieldItem .sapMText { font-size: 13px; font-weight: 600; }
+
+/* SFC list */
+.pmSfcText { font-size: 13px; font-weight: 600; word-break: break-all; }
+
+/* SFC dialog section headers */
+.pmSfcDlgSection { font-size: 11px !important; font-weight: 700 !important; color: #6a6d70 !important; text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 4px 1rem !important; }
+
+/* ─── Detail panel — Info strip ─────────────────────────────────────────────── */
+/* Negative horizontal margins break out of pmDetailBody's 16px padding          */
+.pmInfoStrip {
+    margin: -4px -16px 0 -16px;
+    padding: 10px 16px;
+    background: #fafbfc;
+    border-top: 1px solid #e8eaec;
+    border-bottom: 1px solid #e8eaec;
+    gap: 0;
+    flex-wrap: wrap;
+}
+.pmInfoChip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 16px 4px 0;
+    margin-right: 16px;
+    border-right: 1px solid #e8eaec;
+}
+.pmInfoChip:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+.pmInfoIcon { font-size: 20px !important; color: #5b738b; flex-shrink: 0; }
+.pmInfoBody { display: flex; flex-direction: column; gap: 1px; }
+.pmInfoKey  { font-size: 10px !important; color: #8696a6 !important; text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.2; }
+.pmInfoVal  { font-size: 13px !important; font-weight: 600 !important; color: #1d2d3e !important; line-height: 1.3; }
+
+/* ─── Detail panel — SFC cards ───────────────────────────────────────────────── */
+.pmSfcSectionTitle { margin-top: 12px !important; }
+
+.pmSfcCardList .sapMLIBContent { padding: 0 !important; }
+.pmSfcCardItem { padding: 0 !important; margin: 0 !important; }
+
+.pmSfcCard {
+    border: 1px solid #e0e2e5;
+    border-left: 4px solid #c8cacb;
+    border-radius: 6px;
+    margin: 0 0 6px 0;
+    padding: 8px 10px 7px 10px;
+    background: #fff;
+    gap: 3px;
+    transition: box-shadow 0.12s;
+}
+.pmSfcCard:hover { box-shadow: 0 2px 8px rgba(0,0,0,.09); }
+.pmSfcCard--active  { border-left-color: #e9730c; }
+.pmSfcCard--done    { border-left-color: #107e3e; }
+.pmSfcCard--hold    { border-left-color: #bb0000; }
+.pmSfcCard--queued  { border-left-color: #5b738b; }
+
+.pmSfcCardTop { gap: 8px; margin-bottom: 2px; }
+.pmSfcCardName.sapMLnk { font-size: 13px !important; font-weight: 700 !important; }
+.pmSfcCardSteps { font-size: 11px !important; color: #8696a6 !important; white-space: nowrap; margin-left: 4px; }
+
+.pmSfcCardPhase {
+    font-size: 11px !important;
+    color: #5b738b !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 3px;
+}
+
+/* ─── Segmented progress bar with event flags ───────────────────────────────── */
+.pmSfcCardBar { display: block; width: 100%; }
+
+.pmSegBar {
+    position: relative;
+    height: 6px;
+    background: #e8eaec;
+    border-radius: 3px;
+    margin: 1px 0 14px 0;   /* bottom margin makes room for flags below the bar */
+    overflow: visible;
+}
+.pmSegFill {
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+/* White tick dividers at each step boundary */
+.pmSegTick {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 6px;
+    background: rgba(255,255,255,0.65);
+    transform: translateX(-50%);
+    z-index: 2;
+    pointer-events: none;
+}
+/* Downward triangle flag at each completed step boundary */
+.pmSegFlag {
+    position: absolute;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left:  4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top:   7px solid #107e3e;   /* overridden inline per card status color */
+    z-index: 3;
+    pointer-events: none;
+}
+/* "Now" position marker — darker, slightly larger */
+.pmSegFlagNow {
+    position: absolute;
+    bottom: -11px;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left:  5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top:   8px solid #1d2d3e;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ▶ Start flag — right-pointing triangle, centered on the bar
+   Color is set inline: green (#107e3e) = on-time, red (#bb0000) = late */
+.pmSegFlagStart {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 0; height: 0;
+    border-top:    5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left:   9px solid #107e3e;   /* overridden inline */
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* ■ Finish flag — small blue square, shown only for DONE SFCs */
+.pmSegFlagFinish {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 10px;
+    background: #0070f2;
+    border-radius: 1px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* | Now line — vertical rule with downward triangle tip, shown only for ACTIVE */
+.pmSegNowLine {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 14px;
+    background: #1d2d3e;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+}
+.pmSegNowLine::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left:  4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top:   6px solid #1d2d3e;
+}
+
+/* Qty chips row */
+.pmSfcCardQty { gap: 5px; flex-wrap: wrap; }
+.pmSfcQtyChip { padding: 2px 8px; border-radius: 10px; gap: 3px; }
+.pmSfcQtyQueue { background: #f0f2f4; }
+.pmSfcQtyWork  { background: #fef3e8; }
+.pmSfcQtyDone  { background: #e8f5ec; }
+.pmSfcQtyLabel { font-size: 10px !important; color: #6a6d70 !important; }
+.pmSfcQtyNum   { font-size: 11px !important; font-weight: 700 !important; color: #1d2d3e !important; }
+
+/* ─── Column 3 — SFC Timeline chart ────────────────────────────────────────── */
+.pmTimelineChart {
+    width: 100%;
+    display: block;
+}
+.pmTimelineScroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.pmTimelinePlaceholder {
+    padding: 32px 16px;
+    text-align: center;
+    color: #8696a6;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ─── Column 3 — Chart section header with view toggle ─────────────────────── */
+.pmChartHeader.sapMTB {
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 4px 0 !important;
+    border-bottom: 1px solid #d9dbdd;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+/* The Title inside the header inherits section-title look but drops its own border */
+.pmChartHeader .pmDetailSectionTitle {
+    border-bottom: none !important;
+    margin: 0 !important;
+    padding-bottom: 0 !important;
+}
+/* Compact the SegmentedButton slightly */
+.pmChartHeader .sapMSegB .sapMSegBBtn { height: 28px !important; }
+
+/* ─── Column 3 — Operation sections (order-level detail) ───────────────────── */
+.pmOpSectionList .sapMLIBContent { padding: 0 !important; }
+.pmOpSectionItem { padding: 0 !important; margin: 0 !important; }
+
+.pmOpSection {
+    border: 1px solid #e8eaec;
+    border-radius: 6px;
+    margin: 0 0 10px 0;
+    overflow: hidden;
+}
+
+.pmOpSectionHeader {
+    padding: 7px 12px;
+    background: #f5f6f7;
+    border-bottom: 1px solid #e8eaec;
+    gap: 8px;
+}
+.pmOpSectionId   { font-size: 12px !important; font-weight: 700 !important; color: #1d2d3e !important; }
+.pmOpSectionDesc { font-size: 11px !important; color: #6a6d70 !important; }
+.pmOpSectionRight { gap: 6px; flex-shrink: 0; }
+.pmOpSectionCount { font-size: 11px !important; color: #6a6d70 !important; }
+
+/* Slight inset for the nested SFC card list */
+.pmOpSection > .sapMList { padding: 4px 6px !important; }
+
+/* ─── Production Log Dialog ─────────────────────────────────────────────────── */
+.pmLogInfoBar {
+    padding: 8px 16px;
+    border-bottom: 1px solid #d9dbdd;
+    background: #f5f6f7;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+}
+.pmLogKey {
+    font-size: 11px !important;
+    color: #6a6d70 !important;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+.pmLogVal {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin-right: 16px;
+    white-space: nowrap;
+}
+.pmLogTable { overflow-y: auto; }
+
+/* ─── Action row ─────────────────────────────────────────────────────────────── */
+.pmActionRow {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #d9dbdd;
+    gap: 8px;
+}
+.pmActionRow .sapMBtn { flex: 1; }

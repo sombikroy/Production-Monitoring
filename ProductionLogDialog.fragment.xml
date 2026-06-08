@@ -1,0 +1,75 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="prodLogDialog"
+        title="{prodLog>/title}"
+        contentWidth="960px"
+        contentHeight="520px"
+        resizable="true"
+        draggable="true">
+
+        <content>
+
+            <!-- SFC metadata strip -->
+            <HBox class="pmLogInfoBar" wrap="Wrap" alignItems="Center">
+                <items>
+                    <Label text="Order" class="pmLogKey"/>
+                    <Text text="{prodLog>/sfcInfo/order}" class="pmLogVal"/>
+                    <Label text="Material" class="pmLogKey"/>
+                    <Text text="{prodLog>/sfcInfo/material}" class="pmLogVal"/>
+                    <Label text="Version" class="pmLogKey"/>
+                    <Text text="{prodLog>/sfcInfo/materialVersion}" class="pmLogVal"/>
+                    <Label text="First Start" class="pmLogKey"/>
+                    <Text text="{path: 'prodLog>/sfcInfo/firstStartedAt', formatter: '.formatter.dateTime'}" class="pmLogVal"/>
+                    <Label text="Last Complete" class="pmLogKey"/>
+                    <Text text="{path: 'prodLog>/sfcInfo/lastCompletedAt', formatter: '.formatter.dateTime'}" class="pmLogVal"/>
+                </items>
+            </HBox>
+
+            <!-- Event log table -->
+            <Table
+                items="{prodLog>/log}"
+                sticky="ColumnHeaders"
+                noDataText="{prodLog>/noDataText}"
+                growing="true"
+                growingThreshold="50"
+                class="pmLogTable">
+                <columns>
+                    <Column width="4%"  hAlign="Center"><Label text="#"/></Column>
+                    <Column width="15%"><Label text="Timestamp"/></Column>
+                    <Column width="22%"><Label text="Event Type"/></Column>
+                    <Column width="15%"><Label text="Work Center"/></Column>
+                    <Column width="15%"><Label text="Resource"/></Column>
+                    <Column width="16%"><Label text="Routing Step"/></Column>
+                    <Column width="7%"  hAlign="End"><Label text="Qty"/></Column>
+                    <Column width="6%"><Label text="UoM"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{prodLog>EventTypeOrderIndex}"/>
+                            <Text text="{path: 'prodLog>EventOccuredAtLocal', formatter: '.formatter.dateTime'}"/>
+                            <ObjectStatus
+                                text="{path: 'prodLog>EventType', formatter: '.formatter.eventTypeText'}"
+                                state="{path: 'prodLog>EventType', formatter: '.formatter.eventTypeState'}"/>
+                            <Text text="{prodLog>WorkCenter}"/>
+                            <Text text="{prodLog>Resource}"/>
+                            <Text text="{prodLog>RoutingStep}"/>
+                            <Text text="{prodLog>Quantity}"/>
+                            <Text text="{prodLog>BaseUnitOfMeasure}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onSfcLogClose"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

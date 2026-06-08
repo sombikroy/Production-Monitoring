@@ -1,0 +1,83 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="sfcDialog"
+        title="{sfcDlg>/title}"
+        contentWidth="780px"
+        resizable="true"
+        draggable="true">
+
+        <content>
+
+            <!-- Per-SFC summary: overall progress -->
+            <Title text="SFC Progress" level="H6" class="pmSfcDlgSection"/>
+            <Table
+                items="{sfcDlg>/sfcs}"
+                sticky="ColumnHeaders"
+                noDataText="Loading…"
+                alternateRowColors="true">
+                <columns>
+                    <Column width="18%"><Label text="SFC"/></Column>
+                    <Column width="12%" hAlign="Center"><Label text="Status"/></Column>
+                    <Column width="14%" hAlign="Center"><Label text="Steps Done"/></Column>
+                    <Column width="36%"><Label text="Current Phase(s) — In Work Now"/></Column>
+                    <Column width="10%" hAlign="Center"><Label text="Scrapped"/></Column>
+                    <Column width="10%" hAlign="Center"><Label text="Rejected"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Link text="{sfcDlg>sfc}" press="onViewSfcLog" wrapping="false"/>
+                            <ObjectStatus
+                                text="{sfcDlg>sfcStatus}"
+                                state="{sfcDlg>sfcStatusState}"/>
+                            <ObjectStatus
+                                text="{sfcDlg>stepsDoneText}"
+                                state="{sfcDlg>stepsDoneState}"/>
+                            <Text text="{sfcDlg>currentPhase}" wrapping="true"/>
+                            <Text text="{sfcDlg>totalScrapped}"/>
+                            <Text text="{sfcDlg>totalRejected}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <!-- At-this-step breakdown -->
+            <Title text="{sfcDlg>/stepSectionTitle}" level="H6" class="pmSfcDlgSection sapUiSmallMarginTop"/>
+            <Table
+                items="{sfcDlg>/sfcs}"
+                sticky="ColumnHeaders"
+                noDataText="Loading…">
+                <columns>
+                    <Column width="25%"><Label text="SFC"/></Column>
+                    <Column width="19%" hAlign="Center"><Label text="In Queue"/></Column>
+                    <Column width="19%" hAlign="Center"><Label text="In Work"/></Column>
+                    <Column width="19%" hAlign="Center"><Label text="Done"/></Column>
+                    <Column width="18%" hAlign="Center"><Label text="Step Done"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{sfcDlg>sfc}" wrapping="false"/>
+                            <Text text="{sfcDlg>inQueue}"/>
+                            <Text text="{sfcDlg>inWork}"/>
+                            <ObjectStatus text="{sfcDlg>done}" state="Success"/>
+                            <ObjectStatus
+                                text="{= ${sfcDlg>stepDone} ? 'Yes' : 'No'}"
+                                state="{= ${sfcDlg>stepDone} ? 'Success' : 'None'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onSfcDialogClose"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

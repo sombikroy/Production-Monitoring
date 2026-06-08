@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Monitoring</title>
+    <script id="sap-ui-bootstrap"
+        src="/sap/public/bc/ui5_ui5/ui2/ushell/resources/sap/ushell/bootstrap/sandbox.js"
+        data-sap-ui-libs="sap.m,sap.ui.layout,sap.f"
+        data-sap-ui-theme="sap_fiori_3"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-preload="async"
+        data-sap-ui-frameOptions="allow"
+        data-sap-ui-resourceroots='{
+            "sb.custom.plugins.productionmonitoring": "./"
+        }'>
+    </script>
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ui.require([
+                "sap/m/Shell",
+                "sap/ui/core/ComponentContainer"
+            ], function (Shell, ComponentContainer) {
+                new Shell({
+                    app: new ComponentContainer({
+                        height: "100%",
+                        name: "sb.custom.plugins.productionmonitoring",
+                        settings: { id: "productionmonitoring" }
+                    })
+                }).placeAt("content");
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>
